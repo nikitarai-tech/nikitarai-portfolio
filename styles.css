@@ -1160,3 +1160,114 @@ section {
         height: 200px;
     }
 }
+
+/* ==========================================================
+   Dark theme
+   To go back to the light version, delete from here to the end
+   ========================================================== */
+:root {
+    color-scheme: dark;
+    --bg: #12111c;
+    --bg-alt: #191827;
+    --card: #232138;
+    --line: #3a3757;
+    --text: #f0eff8;
+    --text-soft: #bab7cf;
+    --accent: #a3b3ff;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* Navigation */
+.navbar { background: rgba(18, 17, 28, 0.95); border-bottom-color: var(--line); }
+.navbar.scrolled { background: rgba(18, 17, 28, 0.98); box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5); }
+.nav-link { color: var(--text); }
+.nav-menu .nav-link.active { color: var(--accent); }
+.bar { background: var(--text); }
+
+/* Purple gradients, brighter for text and deeper for the intro */
+.nav-logo .logo-text,
+.section-title {
+    background: linear-gradient(135deg, #93a6ff 0%, #c795f0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+.hero { background: linear-gradient(135deg, #252a5e 0%, #3f2461 100%); }
+.hero::before { opacity: 0.4; }
+.btn-primary { color: #4b3b96; }
+.btn-secondary:hover { color: #4b3b96; }
+.skill-tag { background: linear-gradient(135deg, #5263cf 0%, #764ba2 100%); }
+
+/* Section backgrounds */
+.about,
+.education,
+.projects { background: var(--bg-alt); }
+.contact { background: var(--bg); }
+
+/* One project, centered */
+.projects-single { grid-template-columns: minmax(0, 700px); justify-content: center; }
+
+/* Cards */
+.stat-item,
+.timeline-content,
+.education-card,
+.skill-category,
+.project-card,
+.cert-card,
+.contact-form {
+    background: var(--card);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Headings */
+.about-text h3,
+.timeline-header h3,
+.education-content h3,
+.skill-category h3,
+.project-content h3,
+.cert-card h3,
+.contact-info h3,
+.contact-item h4 { color: var(--text); }
+
+/* Body text */
+.section-subtitle,
+.about-text p,
+.stat-label,
+.duration,
+.timeline-achievements li,
+.location,
+.gpa,
+.project-content p,
+.cert-card p,
+.cert-card ul li,
+.contact-info p,
+.contact-item p { color: var(--text-soft); }
+.timeline-achievements strong { color: var(--text); }
+.timeline-intro { margin-bottom: 12px; color: var(--text); }
+
+/* Accent text */
+.stat-number,
+.company,
+.education-content .university,
+.timeline-achievements li::before,
+.cert-card ul li::before { color: var(--accent); }
+
+.tech-tag { background: #353252; color: var(--text); }
+
+/* Contact form */
+.form-group input,
+.form-group textarea { background: var(--bg); color: var(--text); border-color: var(--line); }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #9d9ab5; }
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+
+.footer { background: #0b0a13; }
+
+@media (max-width: 768px) {
+    .nav-menu { background-color: var(--card); }
+}

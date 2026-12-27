@@ -112,9 +112,10 @@ function initContactForm() {
             return;
         }
         
-        // Simulate form submission
-        showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
-        contactForm.reset();
+        // Open the visitor's email app with the message filled in
+        const body = `${message}\n\nFrom: ${name} (${email})`;
+        window.location.href = `mailto:nikitarai.tech@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showNotification('Opening your email app. Press send there to finish.', 'success');
     });
 }
 
